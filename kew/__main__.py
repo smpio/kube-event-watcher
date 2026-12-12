@@ -75,7 +75,7 @@ class WatcherThread(SupervisedThread):
         for event_type, event in watcher:
             if event_type != WatchEventType.ADDED:
                 continue
-            event.message = event.message.strip()
+            event.message = (event.message or '').strip()
             event._formatted = format_event(event)
             self.queue.put(event)
 
